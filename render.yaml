@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: skillswap-bpa
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: |
+      python -m flask --app run.py db upgrade &&
+      gunicorn run:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
