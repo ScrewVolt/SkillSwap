@@ -1,0 +1,72 @@
+{% extends "base.html" %} {% block body %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h2 class="h4 mb-1">Session Thread</h2>
+    {% if session.scheduled_for %}
+    <div class="d-flex gap-2 mt-2">
+      <a
+        class="btn btn-sm btn-outline-success"
+        href="/sessions/{{ session.id }}/ics"
+      >
+        Download .ics
+      </a>
+      <a
+        class="btn btn-sm btn-outline-primary"
+        href="/sessions/{{ session.id }}/google"
+        target="_blank"
+      >
+        Add to Google Calendar
+      </a>
+    </div>
+    {% else %}
+    <div class="text-muted small mt-2">
+      Calendar options appear once the session is accepted/scheduled.
+    </div>
+    {% endif %}
+
+    <div class="text-muted small">
+      Mentor: {{ session.mentor.name }} • Learner: {{ session.learner.name }} •
+      Skill: {{ session.skill.name }} • Status: {{ session.status }}
+    </div>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="/sessions">Back</a>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-body" style="max-height: 380px; overflow-y: auto">
+    {% for m in messages %}
+    <div class="mb-3">
+      <div class="d-flex justify-content-between">
+        <strong>
+          {% if m.sender_id == current_user.id %}You{% else %}{{ m.sender.name
+          }}{% endif %}
+        </strong>
+        <span class="text-muted small"
+          >{{ m.created_at.strftime("%Y-%m-%d %H:%M") }}</span
+        >
+      </div>
+      <div class="border rounded p-2 mt-1">{{ m.content }}</div>
+    </div>
+    {% else %}
+    <div class="text-muted">No messages yet. Start the conversation.</div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form
+      method="post"
+      action="/sessions/{{ session.id }}/message"
+      class="d-flex gap-2"
+    >
+      <input
+        class="form-control"
+        name="content"
+        placeholder="Type a message..."
+      />
+      <button class="btn btn-primary">Send</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

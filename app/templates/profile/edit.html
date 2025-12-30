@@ -1,0 +1,55 @@
+{% extends "base.html" %} {% block body %}
+<div class="card">
+  <div class="card-body">
+    <h2 class="h4">Edit Profile</h2>
+
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Bio</label>
+        <textarea class="form-control" name="bio">
+{{ profile.bio if profile else "" }}</textarea
+        >
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Availability</label>
+        <input class="form-control" name="availability" value="{{
+        profile.availability if profile else "" }}">
+      </div>
+      <hr>
+      <h5>Privacy & Requests</h5>
+      
+      <div class="mb-3">
+        <label class="form-label">School (for same-school requests)</label>
+        <input class="form-control" name="school" value="{{ profile.school if profile else '' }}" placeholder="e.g. Las Cruces High School">
+      </div>
+      
+      <div class="mb-3">
+        <label class="form-label">Profile visibility</label>
+        <select class="form-select" name="visibility">
+          <option value="platform" {% if profile and profile.visibility == "platform" %}selected{% endif %}>Visible to logged-in users</option>
+          <option value="private" {% if profile and profile.visibility == "private" %}selected{% endif %}>Private (only me + admin)</option>
+        </select>
+      </div>
+      
+      <div class="mb-3">
+        <label class="form-label">Who can request sessions from me?</label>
+        <select class="form-select" name="request_policy">
+          <option value="anyone" {% if profile and profile.request_policy == "anyone" %}selected{% endif %}>Anyone</option>
+          <option value="same_school_only" {% if profile and profile.request_policy == "same_school_only" %}selected{% endif %}>Only people from my school</option>
+        </select>
+      </div>
+      
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" name="show_email" id="show_email"
+               {% if profile and profile.show_email %}checked{% endif %}>
+        <label class="form-check-label" for="show_email">
+          Allow my email to be shown on my public profile
+        </label>
+      </div>
+      
+      <button class="btn btn-success">Save</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

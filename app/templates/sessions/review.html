@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h4 mb-2">Leave a Review</h2>
+    <p class="mb-3">
+      <strong>Mentor:</strong> {{ session.mentor.name }}<br>
+      <strong>Skill:</strong> {{ session.skill.name }}
+    </p>
+
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Rating (1–5)</label>
+        <select class="form-select" name="rating" required>
+          <option value="">Choose...</option>
+          <option value="5">5 - Excellent</option>
+          <option value="4">4 - Good</option>
+          <option value="3">3 - Okay</option>
+          <option value="2">2 - Poor</option>
+          <option value="1">1 - Bad</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Feedback</label>
+        <textarea class="form-control" name="feedback" rows="4"
+                  placeholder="What went well? What could improve?"></textarea>
+      </div>
+
+      <button class="btn btn-success">Submit Review</button>
+      <a class="btn btn-outline-secondary" href="/sessions">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

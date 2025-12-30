@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block body %}
+<h2 class="h4 mb-3">Admin Dashboard</h2>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="h5">Users</h3>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for u in users %}
+              <tr>
+                <td>{{ u.name }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.role }}</td>
+                <td>
+                  {% if u.active %}
+                    <span class="badge text-bg-success">Active</span>
+                  {% else %}
+                    <span class="badge text-bg-danger">Inactive</span>
+                  {% endif %}
+                </td>
+                <td class="text-end">
+                  <form method="post" action="/admin/toggle-user" class="d-inline">
+                    <input type="hidden" name="user_id" value="{{ u.id }}">
+                    {% if u.id == current_user.id %}
+                      <button class="btn btn-sm btn-outline-secondary" disabled>Me</button>
+                    {% else %}
+                      {% if u.active %}
+                        <button class="btn btn-sm btn-outline-danger">Deactivate</button>
+                      {% else %}
+                        <button class="btn btn-sm btn-outline-success">Reactivate</button>
+                      {% endif %}
+                    {% endif %}
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h3 class="h5">Recent Sessions (last 30)</h3>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Mentor</th>
+                <th>Learner</th>
+                <th>Skill</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in sessions %}
+              <tr>
+                <td>#{{ s.id }}</td>
+                <td>{{ s.mentor.name }}</td>
+                <td>{{ s.learner.name }}</td>
+                <td>{{ s.skill.name }}</td>
+                <td>{{ s.status }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="h5">Audit Log (last 30)</h3>
+        <ul class="list-group">
+          {% for l in logs %}
+            <li class="list-group-item">
+              <div class="d-flex justify-content-between">
+                <span><strong>{{ l.action }}</strong></span>
+                <span class="text-muted small">{{ l.created_at.strftime("%Y-%m-%d %H:%M") }}</span>
+              </div>
+              <div class="text-muted small">Admin: {{ l.admin.email }}</div>
+              {% if l.target %}
+                <div class="small">{{ l.target }}</div>
+              {% endif %}
+            </li>
+          {% else %}
+            <li class="list-group-item">No logs yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

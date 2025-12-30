@@ -1,0 +1,82 @@
+{% extends "base.html" %} {% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h4 mb-0">Sessions</h2>
+  <a class="btn btn-primary" href="/sessions/request">Request a Session</a>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="h5">Outgoing Requests (You requested)</h3>
+        <ul class="list-group">
+          {% for s in outgoing %}
+          <li class="list-group-item">
+            <div>
+                <strong>Mentor:</strong>
+                <a href="/profile/{{ s.mentor.id }}">{{ s.mentor.name }}</a>
+            </div>              
+            <div><strong>Skill:</strong> {{ s.skill.name }}</div>
+            <div><strong>Status:</strong> {{ s.status }}</div>
+            <a class="btn btn-sm btn-outline-primary mt-2" href="/sessions/{{ s.id }}">Open Thread</a>
+            {% if s.status == "completed" %}
+            <a
+              class="btn btn-sm btn-outline-success mt-2"
+              href="/sessions/{{ s.id }}/review"
+            >
+              Leave Review
+            </a>
+            {% endif %}
+          </li>
+          {% else %}
+          <li class="list-group-item">None yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="h5">Incoming Requests (You are mentor)</h3>
+        <ul class="list-group">
+          {% for s in incoming %}
+          <li class="list-group-item">
+            <div><strong>Learner:</strong> {{ s.learner.name }}</div>
+            <div><strong>Skill:</strong> {{ s.skill.name }}</div>
+            <div class="mb-2"><strong>Status:</strong> {{ s.status }}</div>
+          
+            <a class="btn btn-sm btn-outline-primary mt-2" href="/sessions/{{ s.id }}">
+              Open Thread
+            </a>
+          
+            {% if s.status == "requested" %}
+              <form method="post" action="/sessions/{{ s.id }}/status" class="mt-2">
+                <input type="hidden" name="status" value="accepted">
+                <input type="datetime-local" name="scheduled_for" class="form-control form-control-sm mb-1">
+                <button class="btn btn-sm btn-success">Accept</button>
+              </form>
+          
+              <form method="post" action="/sessions/{{ s.id }}/status" class="mt-1">
+                <input type="hidden" name="status" value="declined">
+                <button class="btn btn-sm btn-danger">Decline</button>
+              </form>
+          
+            {% elif s.status == "accepted" %}
+              <form method="post" action="/sessions/{{ s.id }}/status" class="mt-2">
+                <input type="hidden" name="status" value="completed">
+                <button class="btn btn-sm btn-outline-primary">Mark Completed</button>
+              </form>
+            {% endif %}
+          </li>
+          
+          {% else %}
+          <li class="list-group-item">None yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

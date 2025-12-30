@@ -1,0 +1,45 @@
+{% extends "base.html" %} {% block body %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <h2 class="h4 mb-1">{{ user.name }}</h2>
+        {% if profile and profile.show_email %}
+        <div class="text-muted small">{{ user.email }}</div>
+        {% else %}
+        <div class="text-muted small">Email hidden</div>
+        {% endif %}
+      </div>
+
+      <div class="text-end">
+        <div class="fw-bold">Rating</div>
+        {% if avg_rating %}
+        <div class="fs-5">{{ avg_rating }} / 5</div>
+        <div class="text-muted small">{{ review_count }} review(s)</div>
+        {% else %}
+        <div class="text-muted">No reviews yet</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <hr />
+
+    <h3 class="h5">Recent Reviews</h3>
+    <ul class="list-group">
+      {% for r in reviews %}
+      <li class="list-group-item">
+        <div class="d-flex justify-content-between">
+          <span class="fw-bold">{{ r.rating }}/5</span>
+          <span class="text-muted small"
+            >{{ r.created_at.strftime("%Y-%m-%d") }}</span
+          >
+        </div>
+        <div class="mt-1">{{ r.feedback or "No written feedback." }}</div>
+      </li>
+      {% else %}
+      <li class="list-group-item">No reviews yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

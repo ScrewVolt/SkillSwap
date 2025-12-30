@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h4">Request a Session</h2>
+
+    <form method="post" action="/sessions/request" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Choose a Mentor</label>
+        <select class="form-select" name="mentor_id" required>
+          <option value="">Select...</option>
+          {% for m in mentors %}
+            <option value="{{ m.id }}">{{ m.name }} ({{ m.email }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Choose a Skill</label>
+        <select class="form-select" name="skill_id" required>
+          <option value="">Select...</option>
+          {% for sk in skills %}
+            <option value="{{ sk.id }}">{{ sk.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-12">
+        <button class="btn btn-primary">Send Request</button>
+        <a class="btn btn-outline-secondary" href="/sessions">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
